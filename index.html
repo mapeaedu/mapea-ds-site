@@ -105,6 +105,14 @@
   .escala { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
   .escala div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: baseline; }
   .escala small { font-size: 13px; color: var(--mapea-texto-apoio); }
+  .tipos > .tipo { display: flex; flex-direction: column; }
+  .tipos > .tipo .especime { margin-block: auto; padding-block: 18px 20px; }
+  .tipos .coluna { display: flex; flex-direction: column; gap: 16px; }
+  .tipos .coluna .tipo:first-child { flex: 1; }
+  .tipo-logo { background: var(--mapea-tinta); color: var(--mapea-branco); border-radius: var(--mapea-raio-lg); padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .tipo-logo .rotulo, .tipo-logo .apoio { color: var(--mapea-texto-sobre-tinta); }
+  .tipo-logo div { display: flex; flex-direction: column; gap: 8px; max-width: 300px; }
+  .tipo-logo img { height: 56px; width: auto; flex: none; }
 
   /* voz */
   .principios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
@@ -193,7 +201,9 @@
     .logo-card .palco.simbolo img, .logo-card .palco.icone img { height: 72px; }
     .cores { grid-template-columns: 1fr 1fr; }
     .lapis { grid-template-columns: repeat(2, 1fr); }
-    .tipo, .dizemos, .evitamos { padding: 24px; }
+    .tipo, .tipo-logo, .dizemos, .evitamos { padding: 24px; }
+    .tipo-logo { flex-direction: column-reverse; align-items: flex-start; }
+    .tipo-logo img { height: 44px; }
     .abertura .lado-claro { padding: 40px 16px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -344,6 +354,7 @@
         <p class="alfabeto" style="font-family:var(--mapea-fonte-titulo)">Aa Bb Cc Dd Ee Ff Gg 0123456789</p>
         <p class="apoio" style="margin-top:18px">Itálico em uma palavra por frase. Nunca em caixa alta.</p>
       </div>
+      <div class="coluna">
       <div class="tipo">
         <span class="rotulo">Texto · Figtree 400 a 700</span>
         <div class="escala">
@@ -352,6 +363,14 @@
           <div><small>Apoio<br>14</small><span style="font-size:14px;color:var(--mapea-texto-apoio)">Atualizado hoje às 14h.</span></div>
           <div><small>Rótulo<br>13 / 600</small><span class="rotulo">Marcos do mês</span></div>
         </div>
+      </div>
+      <div class="tipo-logo">
+        <div>
+          <span class="rotulo">Só no logo · Quicksand</span>
+          <p class="apoio">A letra arredondada do nome não se repete em títulos nem textos. Assim o logo continua único.</p>
+        </div>
+        <img src="marca/logo/mapea-logo-fundo-escuro.svg" alt="Logo da Mapea, com o nome em Quicksand">
+      </div>
       </div>
     </div>
   </div>
