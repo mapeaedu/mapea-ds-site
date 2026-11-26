@@ -221,6 +221,7 @@
       <a href="#voz">Tom de voz</a>
       <a href="#elementos">Elementos</a>
       <a href="#pranchas">Pranchas</a>
+      <a href="#pecas">Peças</a>
       <a href="#arquivos">Arquivos</a>
       <a href="#pendencias">Pendências</a>
     </nav>
@@ -443,6 +444,16 @@
   </div>
 </section>
 
+<section id="pecas">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Apresentação</span><h2 style="margin-top:10px">Peças aplicadas</h2></div>
+      <p class="apoio">A marca em uso, ainda como <strong>proposta</strong> e com dados de exemplo. Nas fotos, a cena foi gerada por IA e a marca entrou por composição. No caderno, são prévias com o logo redesenhado: <strong>não são arte-final de gráfica</strong>.</p>
+    </div>
+    <div id="lista-pecas"></div>
+  </div>
+</section>
+
 <section id="arquivos">
   <div class="wrap">
     <div class="cabeca">
@@ -490,9 +501,9 @@
   </div>
 </footer>
 
-<dialog id="zoom" aria-label="Prancha ampliada">
+<dialog id="zoom" aria-label="Imagem ampliada">
   <img alt="">
-  <div class="barra-dialogo"><span id="zoom-titulo"></span><span style="display:flex;gap:20px"><a id="zoom-baixar" download>Baixar PNG</a><button type="button" id="zoom-fechar">Fechar</button></span></div>
+  <div class="barra-dialogo"><span id="zoom-titulo"></span><span style="display:flex;gap:20px"><a id="zoom-baixar" download>Baixar</a><button type="button" id="zoom-fechar">Fechar</button></span></div>
 </dialog>
 <div class="copiado" id="copiado" role="status" aria-live="polite"></div>
 
@@ -506,29 +517,47 @@
       ['Post', 'Post social', '1080 × 1080'], ['Relatorio', 'Capa de relatório A4', '794 × 1123'], ['Cartao', 'Cartão de visita', '1100 × 760'],
       ['Marcador', 'Marcador de página', '1440 × 900'], ['Tag', 'Tag dobrável', '1440 × 900']]],
   ];
-  const lista = document.getElementById('lista-pranchas');
-  for (const [grupo, itens] of pranchas) {
-    const g = document.createElement('div');
-    g.className = 'grupo-pranchas';
-    g.innerHTML = `<span class="rotulo">${grupo}</span><div class="pranchas"></div>`;
-    const grade = g.querySelector('.pranchas');
-    for (const [arq, titulo, tam] of itens) {
-      const src = `marca/png/${arq}.png`;
-      const el = document.createElement('div');
-      el.className = 'prancha';
-      el.innerHTML = `<button type="button" aria-label="Ampliar ${titulo}"><img src="${src}" alt="Prancha ${titulo}" loading="lazy"></button>
-        <div class="info"><div><strong>${titulo}</strong><br><span>${tam} px</span></div><a href="${src}" download>PNG</a></div>`;
-      el.querySelector('button').addEventListener('click', () => abrir(src, titulo));
-      grade.appendChild(el);
+  const pecas = [
+    ['Fotos de aplicação', [
+      ['marca/pecas/aplicacoes/fotos/cartao-de-visita.jpg', 'Cartão de visita', 'Frente e verso'], ['marca/pecas/aplicacoes/fotos/app-celular.jpg', 'Abertura do app', 'No celular'],
+      ['marca/pecas/aplicacoes/fotos/relatorio-a4.jpg', 'Relatório A4', 'Capa sobre a mesa'], ['marca/pecas/aplicacoes/fotos/post-celular.jpg', 'Post no celular', 'Rede social genérica'],
+      ['marca/pecas/aplicacoes/fotos/recepcao.jpg', 'Recepção', 'Logo na parede'], ['marca/pecas/aplicacoes/fotos/ecobag.jpg', 'Ecobag', 'Serigrafia de uma cor'],
+      ['marca/pecas/aplicacoes/fotos/caneca.jpg', 'Caneca', 'Impressão cilíndrica']]],
+    ['Caderno A5', [
+      ['marca/pecas/caderno-a5/arte-final/capa-frente_previa.png', 'Caderno A5, capa', 'Prévia'], ['marca/pecas/caderno-a5/arte-final/capa-verso_previa.png', 'Caderno A5, verso', 'Prévia']]],
+  ];
+
+  // Cada item: [arquivo, título, linha de apoio, texto alternativo].
+  function montarGrade(lista, grupos) {
+    for (const [grupo, itens] of grupos) {
+      const g = document.createElement('div');
+      g.className = 'grupo-pranchas';
+      g.innerHTML = `<span class="rotulo">${grupo}</span><div class="pranchas"></div>`;
+      const grade = g.querySelector('.pranchas');
+      for (const [src, titulo, apoio, alt = titulo] of itens) {
+        const tipo = src.split('.').pop().toUpperCase();
+        const el = document.createElement('div');
+        el.className = 'prancha';
+        el.innerHTML = `<button type="button" aria-label="Ampliar ${titulo}"><img src="${src}" alt="${alt}" loading="lazy"></button>
+          <div class="info"><div><strong>${titulo}</strong><br><span>${apoio}</span></div><a href="${src}" download>${tipo}</a></div>`;
+        el.querySelector('button').addEventListener('click', () => abrir(src, titulo, alt));
+        grade.appendChild(el);
+      }
+      lista.appendChild(g);
     }
-    lista.appendChild(g);
   }
+  montarGrade(document.getElementById('lista-pranchas'), pranchas.map(([grupo, itens]) =>
+    [grupo, itens.map(([arq, titulo, tam]) => [`marca/png/${arq}.png`, titulo, `${tam} px`, `Prancha ${titulo}`])]));
+  montarGrade(document.getElementById('lista-pecas'), pecas);
+
   const zoom = document.getElementById('zoom');
-  function abrir(src, titulo) {
+  function abrir(src, titulo, alt) {
     zoom.querySelector('img').src = src;
-    zoom.querySelector('img').alt = 'Prancha ' + titulo;
+    zoom.querySelector('img').alt = alt;
     document.getElementById('zoom-titulo').textContent = titulo;
-    document.getElementById('zoom-baixar').href = src;
+    const baixar = document.getElementById('zoom-baixar');
+    baixar.href = src;
+    baixar.textContent = 'Baixar ' + src.split('.').pop().toUpperCase();
     zoom.showModal();
   }
   document.getElementById('zoom-fechar').addEventListener('click', () => zoom.close());
