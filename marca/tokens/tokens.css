@@ -1,0 +1,26 @@
+:root {
+  --mapea-tinta: #2B1A47;
+  --mapea-violeta: #7A3FD1;
+  --mapea-lilas: #E9DEFA;
+  --mapea-nevoa: #F7F4FA;
+  --mapea-branco: #FFFFFF;
+  --mapea-lilas-claro: #C9A8F5;
+  --mapea-texto-apoio: #5E5173;
+  --mapea-texto-apoio-escuro: #4A3A66;
+  --mapea-texto-sobre-tinta: #D9CDEE;
+  --mapea-borda-sobre-tinta: #5E4A85;
+  --mapea-guia: #B9A8D6;
+  --mapea-lapis-coral: #F2705C;
+  --mapea-lapis-sol: #F6C95C;
+  --mapea-lapis-menta: #7FD9AE;
+  --mapea-lapis-ceu: #6FA0F5;
+  --mapea-lapis-rosa: #EE8CA8;
+  --mapea-fonte-titulo: 'Fraunces', Georgia, serif;
+  --mapea-fonte-texto: 'Figtree', system-ui, sans-serif;
+  --mapea-fonte-logo: 'Quicksand', 'Figtree', sans-serif; /* só no logo */
+  --mapea-raio-sm: 12px;
+  --mapea-raio-md: 14px;
+  --mapea-raio-lg: 16px;
+  --mapea-raio-xl: 20px;
+  --mapea-raio-icone-app: 23%;
+}

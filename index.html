@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapea · Design System</title>
+<meta name="description" content="Identidade de marca da Mapea: logo, cores, tipografia, tom de voz, elementos gráficos e pranchas de aplicação. Proposta v1, novembro de 2026.">
+<meta name="theme-color" content="#2B1A47">
+<link rel="icon" href="marca/logo/mapea-icone-app-violeta.svg" type="image/svg+xml">
+<link rel="stylesheet" href="marca/tokens/fontes.css">
+<link rel="stylesheet" href="marca/tokens/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--mapea-nevoa);
+    color: var(--mapea-tinta);
+    font-family: var(--mapea-fonte-texto);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--mapea-violeta); text-underline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--mapea-fonte-titulo); font-weight: 400; margin: 0; line-height: 1.15; }
+  h1 em, h2 em, h3 em { font-style: italic; color: var(--mapea-violeta); }
+  .escuro h2 em { color: var(--mapea-lilas-claro); }
+  p { margin: 0; }
+  .rotulo { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--mapea-texto-apoio); }
+  .apoio { color: var(--mapea-texto-apoio); font-size: 15px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* topo */
+  header.topo { position: sticky; top: 0; z-index: 10; background: rgba(247,244,250,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--mapea-lilas); }
+  header.topo .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  header.topo img { height: 26px; width: auto; }
+  header.topo nav { display: flex; gap: 20px; overflow-x: auto; margin-left: auto; scrollbar-width: none; }
+  header.topo nav a { color: var(--mapea-tinta); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  header.topo nav a:hover { color: var(--mapea-violeta); }
+
+  section { padding: 88px 0; }
+  section + section { border-top: 1px solid var(--mapea-lilas); }
+  .escuro { background: var(--mapea-tinta); color: var(--mapea-branco); border-top: 0 !important; }
+  .escuro .rotulo, .escuro .apoio { color: var(--mapea-texto-sobre-tinta); }
+  .cabeca { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: end; margin-bottom: 48px; }
+  .cabeca h2 { font-size: clamp(34px, 5vw, 52px); }
+  .cabeca p { max-width: 520px; justify-self: end; }
+
+  /* abertura */
+  .abertura { display: grid; grid-template-columns: 1.15fr 1fr; min-height: calc(100vh - 64px); padding: 0; border: 0; }
+  .abertura .lado-claro { padding: 72px 56px 56px max(24px, calc((100vw - 1180px) / 2 + 24px)); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .abertura .lado-claro img { width: min(420px, 100%); }
+  .abertura h1 { font-size: clamp(34px, 3.6vw, 52px); max-width: 640px; text-wrap: balance; }
+  .abertura .lado-escuro { background: var(--mapea-tinta); color: var(--mapea-branco); position: relative; overflow: hidden; padding: 64px 48px; }
+  .abertura .lado-escuro p { font-family: var(--mapea-fonte-titulo); font-size: 22px; line-height: 1.45; position: relative; }
+  .abertura .lado-escuro svg { position: absolute; left: 0; right: 0; bottom: 0; top: 180px; width: 100%; height: calc(100% - 180px); }
+  .selo { display: inline-flex; gap: 14px; align-items: center; }
+  .selo i { width: 36px; height: 1px; background: var(--mapea-texto-apoio); }
+
+  .aviso { display: flex; gap: 16px; align-items: flex-start; background: var(--mapea-branco); border: 1px solid var(--mapea-lilas); border-radius: var(--mapea-raio-lg); padding: 20px 24px; max-width: 640px; }
+  .aviso svg { flex: none; margin-top: 4px; }
+
+  /* logo */
+  .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .logo-card { border-radius: var(--mapea-raio-lg); overflow: hidden; border: 1px solid var(--mapea-lilas); background: var(--mapea-branco); display: flex; flex-direction: column; }
+  .logo-card .palco { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 28px; }
+  .logo-card .palco img { height: 52px; width: auto; max-width: 85%; }
+  .logo-card .palco.simbolo img, .logo-card .palco.icone img { height: 112px; }
+  .logo-card .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .logo-card .info strong { font-size: 15px; font-weight: 600; }
+  .logo-card .info .apoio { font-size: 14px; }
+  .logo-card .baixar { display: flex; gap: 12px; margin-top: 8px; font-size: 14px; font-weight: 600; }
+  .bg-nevoa { background: var(--mapea-nevoa); }
+  .bg-tinta { background: var(--mapea-tinta); }
+  .bg-violeta { background: var(--mapea-violeta); }
+  .regras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .regra { background: var(--mapea-branco); border-radius: var(--mapea-raio-lg); padding: 20px 22px; border: 1px solid var(--mapea-lilas); }
+  .regra h3 { font-size: 21px; margin-bottom: 6px; }
+
+  /* cores */
+  .cores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cor { border-radius: var(--mapea-raio-lg); overflow: hidden; background: var(--mapea-branco); border: 1px solid var(--mapea-lilas); text-align: left; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .cor .amostra { height: 128px; display: flex; align-items: flex-end; padding: 14px 16px; font-family: var(--mapea-fonte-titulo); font-size: 22px; }
+  .cor .dados { padding: 12px 16px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .cor code { font-size: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .cor .uso { font-size: 13px; color: var(--mapea-texto-apoio); }
+  .cor:focus-visible { outline: 3px solid var(--mapea-violeta); outline-offset: 2px; }
+  .lapis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
+  .lapis .cor .amostra { height: 88px; font-size: 19px; }
+  .proporcao { margin-top: 40px; }
+  .barra { display: flex; height: 44px; border-radius: var(--mapea-raio-sm); overflow: hidden; margin: 12px 0 10px; border: 1px solid var(--mapea-lilas); }
+  .barra span { display: block; }
+  .legenda-barra { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--mapea-texto-apoio); }
+  .legenda-barra b { color: var(--mapea-tinta); font-weight: 600; }
+  .copiado { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--mapea-tinta); color: var(--mapea-branco); padding: 10px 18px; border-radius: 999px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; z-index: 30; }
+  .copiado.on { opacity: 1; transform: translateX(-50%); }
+
+  /* tipografia */
+  .tipos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  .tipo { background: var(--mapea-branco); border-radius: var(--mapea-raio-lg); border: 1px solid var(--mapea-lilas); padding: 32px; }
+  .tipo .especime { font-family: var(--mapea-fonte-titulo); font-size: clamp(44px, 6vw, 76px); line-height: 1.05; margin: 18px 0 20px; }
+  .tipo .especime em { color: var(--mapea-violeta); }
+  .tipo .alfabeto { font-size: 20px; color: var(--mapea-texto-apoio); letter-spacing: .02em; word-break: break-all; }
+  .escala { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+  .escala div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: baseline; }
+  .escala small { font-size: 13px; color: var(--mapea-texto-apoio); }
+
+  /* voz */
+  .principios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .principio { border-top: 2px solid; padding-top: 18px; }
+  .principio h3 { font-size: 25px; margin-bottom: 8px; }
+  .principio p { color: var(--mapea-texto-sobre-tinta); font-size: 15px; }
+  .exemplos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .dizemos { background: var(--mapea-nevoa); color: var(--mapea-tinta); border-radius: var(--mapea-raio-xl); padding: 32px; }
+  .dizemos p { font-family: var(--mapea-fonte-titulo); font-size: 23px; margin-top: 18px; }
+  .dizemos .rotulo { color: var(--mapea-texto-apoio); }
+  .evitamos { border: 1px solid var(--mapea-borda-sobre-tinta); border-radius: var(--mapea-raio-xl); padding: 32px; }
+  .evitamos s { display: block; margin-top: 18px; font-size: 19px; text-decoration-color: var(--mapea-lapis-coral); text-decoration-thickness: 2px; color: var(--mapea-texto-sobre-tinta); }
+  .vetada { margin-top: 24px; border-radius: var(--mapea-raio-lg); background: #3A2760; padding: 20px 24px; display: flex; gap: 14px; align-items: flex-start; }
+  .vetada strong { color: var(--mapea-branco); }
+
+  /* elementos */
+  .elementos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .elemento { background: var(--mapea-branco); border: 1px solid var(--mapea-lilas); border-radius: var(--mapea-raio-lg); overflow: hidden; }
+  .elemento svg { display: block; width: 100%; height: 180px; background: var(--mapea-nevoa); }
+  .elemento div { padding: 18px 20px 20px; }
+  .elemento h3 { font-size: 22px; margin-bottom: 6px; }
+
+  /* pranchas */
+  .grupo-pranchas { margin-top: 40px; }
+  .grupo-pranchas:first-of-type { margin-top: 0; }
+  .grupo-pranchas > .rotulo { display: block; margin-bottom: 16px; }
+  .pranchas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .prancha { background: var(--mapea-branco); border: 1px solid var(--mapea-lilas); border-radius: var(--mapea-raio-lg); overflow: hidden; display: flex; flex-direction: column; }
+  .prancha button { all: unset; cursor: zoom-in; display: block; background: var(--mapea-lilas); aspect-ratio: 16 / 10; overflow: hidden; }
+  .prancha button img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s; }
+  .prancha button:hover img { transform: scale(1.03); }
+  .prancha button:focus-visible { outline: 3px solid var(--mapea-violeta); outline-offset: -3px; }
+  .prancha .info { padding: 14px 16px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .prancha strong { font-weight: 600; font-size: 16px; }
+  .prancha .info span { font-size: 13px; color: var(--mapea-texto-apoio); }
+  .prancha .info a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+  dialog::backdrop { background: rgba(43,26,71,.88); }
+  dialog img { max-width: 96vw; max-height: 86vh; width: auto; border-radius: var(--mapea-raio-sm); }
+  dialog .barra-dialogo { display: flex; justify-content: space-between; align-items: center; color: var(--mapea-branco); padding: 12px 2px 0; gap: 16px; }
+  dialog .barra-dialogo a, dialog .barra-dialogo button { color: var(--mapea-lilas); font: 600 15px var(--mapea-fonte-texto); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+
+  /* arquivos */
+  .arquivos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .arquivo { display: flex; gap: 14px; align-items: flex-start; background: var(--mapea-branco); border: 1px solid var(--mapea-lilas); border-radius: var(--mapea-raio-lg); padding: 20px; text-decoration: none; color: inherit; }
+  .arquivo:hover { border-color: var(--mapea-violeta); }
+  .arquivo strong { display: block; font-weight: 600; }
+  .arquivo code { font-size: 13px; color: var(--mapea-violeta); font-family: ui-monospace, Consolas, monospace; }
+
+  /* pendências */
+  table { width: 100%; border-collapse: collapse; background: var(--mapea-branco); border-radius: var(--mapea-raio-lg); overflow: hidden; border: 1px solid var(--mapea-lilas); font-size: 15px; }
+  th, td { text-align: left; padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--mapea-lilas); }
+  th { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--mapea-texto-apoio); background: var(--mapea-nevoa); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; width: 24%; }
+  .tabela { overflow-x: auto; }
+
+  footer { background: var(--mapea-tinta); color: var(--mapea-texto-sobre-tinta); padding: 56px 0; font-size: 14px; }
+  footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 32px 56px; align-items: start; }
+  footer img { height: 30px; width: auto; }
+  footer p + p { margin-top: 8px; }
+  footer strong { color: var(--mapea-branco); font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .abertura { grid-template-columns: 1fr; min-height: 0; }
+    .abertura .lado-claro { padding: 48px 24px; }
+    .abertura .lado-escuro { min-height: 360px; padding: 40px 24px; }
+    .cabeca { grid-template-columns: 1fr; }
+    .cabeca p { justify-self: start; }
+    .logos, .cores { grid-template-columns: repeat(2, 1fr); }
+    .lapis { grid-template-columns: repeat(3, 1fr); }
+    .regras, .elementos, .pranchas, .arquivos { grid-template-columns: repeat(2, 1fr); }
+    .principios { grid-template-columns: repeat(2, 1fr); }
+    .tipos, .exemplos { grid-template-columns: 1fr; }
+    footer .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    section { padding: 64px 0; }
+    header.topo nav { display: none; }
+    .regras, .elementos, .pranchas, .arquivos, .principios { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .logo-card .palco { padding: 16px; }
+    .logo-card .palco img { height: 30px; }
+    .logo-card .palco.simbolo img, .logo-card .palco.icone img { height: 72px; }
+    .cores { grid-template-columns: 1fr 1fr; }
+    .lapis { grid-template-columns: repeat(2, 1fr); }
+    .tipo, .dizemos, .evitamos { padding: 24px; }
+    .abertura .lado-claro { padding: 40px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Mapea, início"><img src="marca/logo/mapea-logo.svg" alt="mapea"></a>
+    <nav aria-label="Seções">
+      <a href="#logo">Logo</a>
+      <a href="#cores">Cores</a>
+      <a href="#tipografia">Tipografia</a>
+      <a href="#voz">Tom de voz</a>
+      <a href="#elementos">Elementos</a>
+      <a href="#pranchas">Pranchas</a>
+      <a href="#arquivos">Arquivos</a>
+      <a href="#pendencias">Pendências</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="abertura" id="inicio">
+  <div class="lado-claro">
+    <div class="selo rotulo"><span>Identidade de marca</span><i></i><span>Proposta v1 · nov 2026</span></div>
+    <div>
+      <img src="marca/logo/mapea-logo.svg" alt="mapea" width="420">
+      <h1 style="margin-top:40px">O desenvolvimento infantil não acontece em <em>linha reta</em>.</h1>
+    </div>
+    <div class="aviso">
+      <svg width="16" height="18" viewBox="15 92 18 15" aria-hidden="true"><path fill="#F2705C" stroke="#F2705C" stroke-width="3" stroke-linejoin="round" d="M15 92H33L24 107Z"/></svg>
+      <p class="apoio">Este é o guia da marca Mapea: logo, cores, tipografia, voz e aplicações. A identidade está em <strong>proposta v1</strong> e tem <a href="#pendencias">pendências</a> abertas. Leia antes de produzir material definitivo.</p>
+    </div>
+  </div>
+  <div class="lado-escuro">
+    <svg viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M90 720C60 600 170 560 200 520S330 470 420 470S470 380 420 330S280 210 330 160S480 170 500 120" fill="none" stroke="#F7F4FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 16"/>
+      <circle cx="90" cy="720" r="12" fill="#7FD9AE"/>
+      <circle cx="200" cy="520" r="12" fill="#F6C95C"/>
+      <circle cx="420" cy="470" r="12" fill="#6FA0F5"/>
+      <circle cx="330" cy="160" r="12" fill="#EE8CA8"/>
+      <path fill="#F2705C" stroke="#F2705C" stroke-width="5" stroke-linejoin="round" d="M486 104H514L500 128Z"/>
+    </svg>
+    <p>Mapear para cuidar.<br>Planejar para impulsionar.<br>Registrar para valorizar cada avanço.</p>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Fundamentos</span><h2 style="margin-top:10px">Logo</h2></div>
+      <p class="apoio">O “A” do logo é um foguete: o corpo com a janela e, embaixo, a chama. Fala de impulsionar o desenvolvimento. Use sempre o arquivo SVG; o logo não se redesenha nem se digita.</p>
+    </div>
+    <div class="logos">
+      <div class="logo-card">
+        <div class="palco bg-nevoa"><img src="marca/logo/mapea-logo.svg" alt="Logo principal"></div>
+        <div class="info"><strong>Principal</strong><span class="apoio">Sobre fundo claro</span>
+          <div class="baixar"><a href="marca/logo/mapea-logo.svg" download>SVG</a><a href="marca/logo/mapea-logo.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco bg-tinta"><img src="marca/logo/mapea-logo-fundo-escuro.svg" alt="Logo para fundo escuro"></div>
+        <div class="info"><strong>Fundo escuro</strong><span class="apoio">Sobre tinta ou outro escuro</span>
+          <div class="baixar"><a href="marca/logo/mapea-logo-fundo-escuro.svg" download>SVG</a><a href="marca/logo/mapea-logo-fundo-escuro.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco bg-violeta"><img src="marca/logo/mapea-logo-branco.svg" alt="Logo branco"></div>
+        <div class="info"><strong>Branco</strong><span class="apoio">Uma cor, sobre violeta ou foto</span>
+          <div class="baixar"><a href="marca/logo/mapea-logo-branco.svg" download>SVG</a><a href="marca/logo/mapea-logo-branco.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco bg-nevoa"><img src="marca/logo/mapea-logo-tinta.svg" alt="Logo em tinta"></div>
+        <div class="info"><strong>Tinta</strong><span class="apoio">Uma cor, impressão simples</span>
+          <div class="baixar"><a href="marca/logo/mapea-logo-tinta.svg" download>SVG</a><a href="marca/logo/mapea-logo-tinta.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco simbolo bg-nevoa"><img src="marca/logo/mapea-simbolo.svg" alt="Símbolo"></div>
+        <div class="info"><strong>Símbolo</strong><span class="apoio">Só o foguete, abaixo do tamanho mínimo</span>
+          <div class="baixar"><a href="marca/logo/mapea-simbolo.svg" download>SVG</a><a href="marca/logo/mapea-simbolo.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco simbolo bg-tinta"><img src="marca/logo/mapea-simbolo-fundo-escuro.svg" alt="Símbolo para fundo escuro"></div>
+        <div class="info"><strong>Símbolo, fundo escuro</strong><span class="apoio">Lilás sobre tinta</span>
+          <div class="baixar"><a href="marca/logo/mapea-simbolo-fundo-escuro.svg" download>SVG</a><a href="marca/logo/mapea-simbolo-fundo-escuro.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco icone bg-nevoa"><img src="marca/logo/mapea-icone-app-violeta.svg" alt="Ícone de app violeta"></div>
+        <div class="info"><strong>Ícone de app, violeta</strong><span class="apoio">512 × 512</span>
+          <div class="baixar"><a href="marca/logo/mapea-icone-app-violeta.svg" download>SVG</a><a href="marca/logo/mapea-icone-app-violeta.jpg" download>JPG</a></div></div>
+      </div>
+      <div class="logo-card">
+        <div class="palco icone bg-nevoa"><img src="marca/logo/mapea-icone-app-tinta.svg" alt="Ícone de app tinta"></div>
+        <div class="info"><strong>Ícone de app, tinta</strong><span class="apoio">512 × 512</span>
+          <div class="baixar"><a href="marca/logo/mapea-icone-app-tinta.svg" download>SVG</a><a href="marca/logo/mapea-icone-app-tinta.jpg" download>JPG</a></div></div>
+      </div>
+    </div>
+    <div class="regras">
+      <div class="regra"><h3>Respiro</h3><p class="apoio">A largura do foguete em todos os lados.</p></div>
+      <div class="regra"><h3>Tamanho mínimo</h3><p class="apoio">96 px de largura em tela e 24 mm em impressão. Abaixo disso, só o símbolo.</p></div>
+      <div class="regra"><h3>A chama</h3><p class="apoio">Só a chama troca de cor, uma por peça; coral é a padrão. Em impressão de uma cor, o foguete inteiro sai na mesma cor.</p></div>
+    </div>
+    <p class="apoio" style="margin-top:20px">Marcador e tag têm especificação própria, com o logo oficial V1 em tons de lilás. Os SVGs desta página foram redesenhados a partir de capturas; para impresso, confirme o desenho com quem aprova a marca.</p>
+  </div>
+</section>
+
+<section id="cores">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Fundamentos</span><h2 style="margin-top:10px">Cores</h2></div>
+      <p class="apoio">No dia a dia a marca é chapada. O degradê azul–violeta fica para momentos especiais. Clique numa cor para copiar o hex.</p>
+    </div>
+    <div class="cores">
+      <button class="cor" data-hex="#2B1A47"><div class="amostra" style="background:#2B1A47;color:#fff">Tinta</div><div class="dados"><code>#2B1A47</code><span class="uso">Textos, fundos escuros</span></div></button>
+      <button class="cor" data-hex="#7A3FD1"><div class="amostra" style="background:#7A3FD1;color:#fff">Violeta</div><div class="dados"><code>#7A3FD1</code><span class="uso">Foguete, botões, links</span></div></button>
+      <button class="cor" data-hex="#E9DEFA"><div class="amostra" style="background:#E9DEFA">Lilás</div><div class="dados"><code>#E9DEFA</code><span class="uso">Apoio</span></div></button>
+      <button class="cor" data-hex="#F7F4FA"><div class="amostra" style="background:#F7F4FA;border-bottom:1px solid #E9DEFA">Névoa</div><div class="dados"><code>#F7F4FA</code><span class="uso">Fundo padrão</span></div></button>
+    </div>
+    <div class="lapis">
+      <button class="cor" data-hex="#F2705C"><div class="amostra" style="background:#F2705C">Coral</div><div class="dados"><code>#F2705C</code></div></button>
+      <button class="cor" data-hex="#F6C95C"><div class="amostra" style="background:#F6C95C">Sol</div><div class="dados"><code>#F6C95C</code></div></button>
+      <button class="cor" data-hex="#7FD9AE"><div class="amostra" style="background:#7FD9AE">Menta</div><div class="dados"><code>#7FD9AE</code></div></button>
+      <button class="cor" data-hex="#6FA0F5"><div class="amostra" style="background:#6FA0F5">Céu</div><div class="dados"><code>#6FA0F5</code></div></button>
+      <button class="cor" data-hex="#EE8CA8"><div class="amostra" style="background:#EE8CA8">Rosa</div><div class="dados"><code>#EE8CA8</code></div></button>
+    </div>
+    <p class="apoio" style="margin-top:14px">Cores de lápis: chama, marcos e destaques. Texto sobre elas sempre em tinta. São aproximações tiradas de uma captura do estudo; impresso pede prova de cor.</p>
+    <div class="proporcao">
+      <span class="rotulo">Proporção numa peça</span>
+      <div class="barra" role="img" aria-label="Névoa 60, Tinta 20, Violeta 12, Lilás 5, cor de lápis 3">
+        <span style="flex:60;background:#F7F4FA"></span><span style="flex:20;background:#2B1A47"></span><span style="flex:12;background:#7A3FD1"></span><span style="flex:5;background:#E9DEFA"></span><span style="flex:3;background:#F2705C"></span>
+      </div>
+      <div class="legenda-barra"><span><b>60</b> Névoa</span><span><b>20</b> Tinta</span><span><b>12</b> Violeta</span><span><b>5</b> Lilás</span><span><b>3</b> uma cor de lápis</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Fundamentos</span><h2 style="margin-top:10px">Tipografia</h2></div>
+      <p class="apoio">Fraunces nos títulos, Figtree no texto. Quicksand 600 só no logo. As três são do Google Fonts, sob a SIL Open Font License.</p>
+    </div>
+    <div class="tipos">
+      <div class="tipo">
+        <span class="rotulo">Títulos · Fraunces 400</span>
+        <p class="especime">Cada avanço <em>registrado</em>.</p>
+        <p class="alfabeto" style="font-family:var(--mapea-fonte-titulo)">Aa Bb Cc Dd Ee Ff Gg 0123456789</p>
+        <p class="apoio" style="margin-top:18px">Itálico em uma palavra por frase. Nunca em caixa alta.</p>
+      </div>
+      <div class="tipo">
+        <span class="rotulo">Texto · Figtree 400 a 700</span>
+        <div class="escala">
+          <div><small>Subtítulo<br>24 / 600</small><span style="font-size:24px;font-weight:600;line-height:1.3">Relatório da semana</span></div>
+          <div><small>Corpo<br>17 / 400</small><span>Dois minutos de áudio viram o relatório da semana. Você revisa e assina.</span></div>
+          <div><small>Apoio<br>14</small><span style="font-size:14px;color:var(--mapea-texto-apoio)">Atualizado hoje às 14h.</span></div>
+          <div><small>Rótulo<br>13 / 600</small><span class="rotulo">Marcos do mês</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voz" class="escuro">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Fundamentos</span><h2 style="margin-top:10px">Tom de voz</h2></div>
+      <p class="apoio">A Mapea fala como uma colega experiente da sala ao lado: sabe do que está falando e não precisa provar.</p>
+    </div>
+    <div class="principios">
+      <div class="principio" style="border-color:#7FD9AE"><h3>Próxima, não infantil</h3><p>Fala com adultas que trabalham com crianças. Sem diminutivos, sem excesso de exclamação.</p></div>
+      <div class="principio" style="border-color:#F6C95C"><h3>Precisa, não fria</h3><p>Usa os termos da área com naturalidade e explica o que for de tecnologia.</p></div>
+      <div class="principio" style="border-color:#6FA0F5"><h3>Calma, não lenta</h3><p>Frases curtas, uma ideia por vez. Quem lê está entre um atendimento e outro.</p></div>
+      <div class="principio" style="border-color:#EE8CA8"><h3>Ao lado, não no lugar</h3><p>A profissional decide, edita e assina. A IA sugere; a autoria é dela.</p></div>
+    </div>
+    <div class="exemplos">
+      <div class="dizemos">
+        <span class="rotulo">Dizemos</span>
+        <p>“Dois minutos de áudio viram o relatório da semana. Você revisa e assina.”</p>
+        <p>“Mais tempo para o que importa: estar com a criança.”</p>
+        <p>“A família vê só o que você escolheu compartilhar.”</p>
+      </div>
+      <div class="evitamos">
+        <span class="rotulo">Evitamos</span>
+        <s>“Revolucione sua prática pedagógica com o poder da IA!”</s>
+        <s>“Os pequenos vão amar! Relatórios fofos em um clique.”</s>
+        <s>“Pipeline longitudinal com RAG na base institucional.”</s>
+        <p class="apoio" style="margin-top:18px">Promessa grandiosa, tom infantil e jargão técnico: os três jeitos de perder a confiança de quem cuida.</p>
+      </div>
+    </div>
+    <div class="vetada">
+      <svg width="16" height="18" viewBox="15 92 18 15" aria-hidden="true" style="flex:none;margin-top:4px"><path fill="#F2705C" stroke="#F2705C" stroke-width="3" stroke-linejoin="round" d="M15 92H33L24 107Z"/></svg>
+      <p class="apoio"><strong>Frase vetada.</strong> Não usamos a ideia de que o desenvolvimento não tem referência de tempo, em nenhuma variação. Existem marcos do desenvolvimento, e a Mapea ajuda a acompanhá-los. Em texto corrido, o nome se escreve “Mapea”.</p>
+    </div>
+  </div>
+</section>
+
+<section id="elementos">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Fundamentos</span><h2 style="margin-top:10px">Elementos gráficos</h2></div>
+      <p class="apoio">Três elementos contam a jornada: o caminho, os marcos e a chama.</p>
+    </div>
+    <div class="elementos">
+      <div class="elemento">
+        <svg viewBox="0 0 360 180" aria-hidden="true"><path d="M30 130C90 160 110 60 180 90S270 150 330 60" fill="none" stroke="#2B1A47" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/><circle cx="30" cy="130" r="9" fill="#7FD9AE"/><path fill="#F2705C" stroke="#F2705C" stroke-width="3" stroke-linejoin="round" d="M320 44H340L330 60Z"/></svg>
+        <div><h3>O caminho</h3><p class="apoio">Linha pontilhada de curvas largas. Começa num marco e termina na chama.</p></div>
+      </div>
+      <div class="elemento">
+        <svg viewBox="0 0 360 180" aria-hidden="true"><g font-family="Figtree, sans-serif" font-size="12" font-weight="600" fill="#2B1A47" text-anchor="middle"><circle cx="70" cy="80" r="16" fill="#7FD9AE"/><text x="70" y="124">Fala</text><circle cx="180" cy="80" r="16" fill="#F6C95C"/><text x="180" y="124">Motor</text><circle cx="290" cy="80" r="16" fill="#6FA0F5"/><text x="290" y="124">Social</text></g></svg>
+        <div><h3>Os marcos</h3><p class="apoio">Círculos nas cores de lápis, sempre com rótulo.</p></div>
+      </div>
+      <div class="elemento">
+        <svg viewBox="0 0 360 180" aria-hidden="true"><g font-family="Figtree, sans-serif" font-size="14" fill="#2B1A47"><path fill="#F2705C" stroke="#F2705C" stroke-width="2.5" stroke-linejoin="round" d="M96 52H112L104 64Z"/><text x="124" y="63">Observação registrada</text><path fill="#F2705C" stroke="#F2705C" stroke-width="2.5" stroke-linejoin="round" d="M96 86H112L104 98Z"/><text x="124" y="97">Relatório revisado</text><path fill="#F2705C" stroke="#F2705C" stroke-width="2.5" stroke-linejoin="round" d="M96 120H112L104 132Z"/><text x="124" y="131">Você está aqui</text></g></svg>
+        <div><h3>A chama</h3><p class="apoio">O triângulo sozinho, como marcador de lista ou “você está aqui”.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pranchas">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Apresentação</span><h2 style="margin-top:10px">Pranchas</h2></div>
+      <p class="apoio">As onze pranchas da identidade, em PNG 2x. Clique para ampliar. São apresentações: <strong>nenhuma é arte-final de gráfica</strong>. Textos entre colchetes são campos para preencher.</p>
+    </div>
+    <div id="lista-pranchas"></div>
+  </div>
+</section>
+
+<section id="arquivos">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Para produzir</span><h2 style="margin-top:10px">Arquivos</h2></div>
+      <p class="apoio">Tokens e fontes para usar em peças de marca. Para a interface do produto valem outros tokens, mantidos no repositório do produto.</p>
+    </div>
+    <div class="arquivos">
+      <a class="arquivo" href="marca/tokens/tokens.css" download><div><strong>tokens.css</strong><span class="apoio">Cores, fontes e raios como variáveis CSS.</span><br><code>--mapea-violeta</code></div></a>
+      <a class="arquivo" href="marca/tokens/tokens.json" download><div><strong>tokens.json</strong><span class="apoio">Os mesmos valores, mais a escala de texto.</span><br><code>cor.violeta</code></div></a>
+      <a class="arquivo" href="marca/tokens/fontes.css" download><div><strong>fontes.css</strong><span class="apoio">Fraunces, Figtree e Quicksand em woff2, para uso sem internet. Baixe junto a pasta <code>fonts/</code>.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="pendencias">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><span class="rotulo">Antes de produzir</span><h2 style="margin-top:10px">Pendências</h2></div>
+      <p class="apoio">A identidade é proposta v1. Enquanto estes pontos não se fecham, vale o padrão provisório da coluna da direita.</p>
+    </div>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Assunto</th><th>O que diverge</th><th>Padrão provisório</th></tr></thead>
+        <tbody>
+          <tr><td>Marca no produto</td><td>A interface do produto usa outra fonte (Georama) e outro violeta (<code>#8B5CF6</code>).</td><td>Esta identidade vale para peças de marca, não para telas.</td></tr>
+          <tr><td>Desenho do logo</td><td>Os SVGs foram redesenhados a partir de capturas do “LOGO FINAL V1”. O vetor original existe só em branco.</td><td>Em impresso, confirmar o desenho com quem aprova a marca.</td></tr>
+          <tr><td>Cores de lápis</td><td>São aproximações tiradas de uma captura do estudo.</td><td>Pedir prova de cor em impresso.</td></tr>
+          <tr><td>Marcador e tag</td><td>Têm arte-final própria, com logo V1 em tons de lilás. Não definem gramatura nem acabamento.</td><td>Para a gráfica vão os PDFs da arte-final, não as pranchas. Confirmar papel antes da tiragem.</td></tr>
+          <tr><td>Grafia do nome</td><td>Aparece como Mapea, MAPEA e mapeA.</td><td>“Mapea” em texto novo; o desenho em minúsculas só no logo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="marca/logo/mapea-logo-fundo-escuro.svg" alt="mapea">
+    <div>
+      <p><strong>Mapea · Design System.</strong> Identidade de marca, proposta v1, novembro de 2026. Atualizado em <span id="atualizado">26 de novembro de 2026</span>.</p>
+      <p>Nenhum dado real de criança, família, educador ou instituição entra em material da Mapea, nem em exemplo, legenda ou mockup.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Prancha ampliada">
+  <img alt="">
+  <div class="barra-dialogo"><span id="zoom-titulo"></span><span style="display:flex;gap:20px"><a id="zoom-baixar" download>Baixar PNG</a><button type="button" id="zoom-fechar">Fechar</button></span></div>
+</dialog>
+<div class="copiado" id="copiado" role="status" aria-live="polite"></div>
+
+<script>
+  const pranchas = [
+    ['Abertura', [['Main', 'Capa · conceito', '1440 × 900']]],
+    ['Fundamentos', [
+      ['Logo', 'Logo', '1440 × 900'], ['Cores', 'Cores', '1440 × 900'], ['Tipografia', 'Tipografia', '1440 × 900'],
+      ['Elementos', 'Elementos gráficos', '1440 × 900'], ['Voz', 'Tom de voz', '1440 × 900']]],
+    ['Aplicações', [
+      ['Post', 'Post social', '1080 × 1080'], ['Relatorio', 'Capa de relatório A4', '794 × 1123'], ['Cartao', 'Cartão de visita', '1100 × 760'],
+      ['Marcador', 'Marcador de página', '1440 × 900'], ['Tag', 'Tag dobrável', '1440 × 900']]],
+  ];
+  const lista = document.getElementById('lista-pranchas');
+  for (const [grupo, itens] of pranchas) {
+    const g = document.createElement('div');
+    g.className = 'grupo-pranchas';
+    g.innerHTML = `<span class="rotulo">${grupo}</span><div class="pranchas"></div>`;
+    const grade = g.querySelector('.pranchas');
+    for (const [arq, titulo, tam] of itens) {
+      const src = `marca/png/${arq}.png`;
+      const el = document.createElement('div');
+      el.className = 'prancha';
+      el.innerHTML = `<button type="button" aria-label="Ampliar ${titulo}"><img src="${src}" alt="Prancha ${titulo}" loading="lazy"></button>
+        <div class="info"><div><strong>${titulo}</strong><br><span>${tam} px</span></div><a href="${src}" download>PNG</a></div>`;
+      el.querySelector('button').addEventListener('click', () => abrir(src, titulo));
+      grade.appendChild(el);
+    }
+    lista.appendChild(g);
+  }
+  const zoom = document.getElementById('zoom');
+  function abrir(src, titulo) {
+    zoom.querySelector('img').src = src;
+    zoom.querySelector('img').alt = 'Prancha ' + titulo;
+    document.getElementById('zoom-titulo').textContent = titulo;
+    document.getElementById('zoom-baixar').href = src;
+    zoom.showModal();
+  }
+  document.getElementById('zoom-fechar').addEventListener('click', () => zoom.close());
+  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+
+  const aviso = document.getElementById('copiado');
+  let t;
+  document.querySelectorAll('.cor').forEach(b => b.addEventListener('click', async () => {
+    const hex = b.dataset.hex;
+    try { await navigator.clipboard.writeText(hex); aviso.textContent = hex + ' copiado'; }
+    catch { aviso.textContent = hex; }
+    aviso.classList.add('on'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('on'), 1600);
+  }));
+</script>
+</body>
+</html>
