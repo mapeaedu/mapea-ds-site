@@ -179,6 +179,10 @@
   footer strong { color: var(--mapea-branco); font-weight: 600; }
 
   .clara { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(20px, 4vw, 56px); margin: 0 0 48px; scroll-margin-top: 84px; }
+  .clara-fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 24px; margin: 20px 0 48px; }
+  .clara-fotos figure { margin: 0; }
+  .clara-fotos img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .clara-fotos figcaption { margin-top: 10px; }
   .clara img { width: 100%; height: auto; border-radius: 16px; }
   .clara h3 { font-size: clamp(28px, 4vw, 42px); margin: 8px 0 12px; }
   @media (max-width: 600px) { .clara { grid-template-columns: 1fr; } }
@@ -463,6 +467,28 @@
         <p>Com sotaque mineiro e jeito de conversa, Clara recebe quem chega à Mapea e apresenta a plataforma em vídeo. Quando traz um aviso importante, ela explica o que aconteceu e qual é o próximo passo.</p>
       </figcaption>
     </figure>
+    <section id="clara-referencias" aria-labelledby="titulo-clara-fotos">
+      <h3 id="titulo-clara-fotos">Referências fotográficas da Clara</h3>
+      <p>Poses e figurinos em proposta · Imagens geradas por IA. Selecione uma foto para abrir em tamanho original.</p>
+      <div class="clara-fotos">
+        <figure>
+          <a href="design-system/biblioteca/other-2026-12-02-clara-referencias/perfil.jpg"><img loading="lazy" src="design-system/biblioteca/other-2026-12-02-clara-referencias/perfil.jpg" width="1086" height="1448" alt="Clara olha para a esquerda, com blusa off-white e calça ameixa."></a>
+          <figcaption><strong>De perfil</strong><br>Contorno do rosto e risca lateral.</figcaption>
+        </figure>
+        <figure>
+          <a href="design-system/biblioteca/other-2026-12-02-clara-referencias/costas.jpg"><img loading="lazy" src="design-system/biblioteca/other-2026-12-02-clara-referencias/costas.jpg" width="1024" height="1536" alt="Clara de costas, com os braços relaxados e o cabelo solto sobre a blusa."></a>
+          <figcaption><strong>De costas</strong><br>Ondas do cabelo e caimento da blusa.</figcaption>
+        </figure>
+        <figure>
+          <a href="design-system/biblioteca/other-2026-12-02-clara-referencias/sentada.jpg"><img loading="lazy" src="design-system/biblioteca/other-2026-12-02-clara-referencias/sentada.jpg" width="1024" height="1536" alt="Clara sentada em um banco, de camisa lilás e calça cru, com as mãos sobre o joelho."></a>
+          <figcaption><strong>Conversa sentada</strong><br>Postura para uma conversa com a câmera.</figcaption>
+        </figure>
+        <figure>
+          <a href="design-system/biblioteca/other-2026-12-02-clara-referencias/apresentando.jpg"><img loading="lazy" src="design-system/biblioteca/other-2026-12-02-clara-referencias/apresentando.jpg" width="1024" height="1536" alt="Clara de corpo inteiro, com blazer areia e calça marinho, abre a mão para a direita da imagem."></a>
+          <figcaption><strong>Apresentação em pé</strong><br>Gesto para apresentar um conteúdo ao lado.</figcaption>
+        </figure>
+      </div>
+    </section>
     <div id="lista-pecas"></div>
   </div>
 </section>
