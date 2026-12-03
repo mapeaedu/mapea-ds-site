@@ -178,6 +178,10 @@
   footer p + p { margin-top: 8px; }
   footer strong { color: var(--mapea-branco); font-weight: 600; }
 
+  .clara { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(20px, 4vw, 56px); margin: 0 0 48px; scroll-margin-top: 84px; }
+  .clara img { width: 100%; height: auto; border-radius: 16px; }
+  .clara h3 { font-size: clamp(28px, 4vw, 42px); margin: 8px 0 12px; }
+  @media (max-width: 600px) { .clara { grid-template-columns: 1fr; } }
   @media (max-width: 960px) {
     .abertura { grid-template-columns: 1fr; min-height: 0; }
     .abertura .lado-claro { padding: 48px 24px; }
@@ -451,8 +455,14 @@
       <div><span class="rotulo">Apresentação</span><h2 style="margin-top:10px">Peças aplicadas</h2></div>
       <p class="apoio">A marca em uso, ainda como <strong>proposta</strong> e com dados de exemplo. Nas fotos de aplicação, a cena foi gerada por IA e a marca entrou por composição, menos na recepção, na ecobag e na caneca: nessas três o próprio gerador (OpenAI) aplicou a arte, e a tinta da ecobag tem um desgaste que a arte não tem. No caderno, há as prévias da capa e do verso e duas cenas em que o próprio gerador aplicou a arte: nenhuma delas <strong>é arte-final de gráfica</strong>, prova de cor ou referência de medida.</p>
     </div>
-    <h3>Clara, narradora da Mapea</h3>
-    <p>Clara apresenta a Mapea em vídeo e dá voz a mensagens importantes. Fala em tom de conversa, com sotaque mineiro e uma breve pausa antes da ideia principal. Seu retrato realista e sua versão em animação 3D estão em proposta.</p>
+    <figure class="clara" id="clara">
+      <img src="design-system/biblioteca/other-2026-12-02-clara-mascote/clara-mascote.jpg" width="1536" height="1024" loading="lazy" alt="Clara em animação 3D, com cabelos castanhos ondulados e blusa off-white, sorri e estende a mão aberta.">
+      <figcaption>
+        <span class="rotulo">Mascote 3D · proposta</span>
+        <h3>Clara, narradora da Mapea</h3>
+        <p>Com sotaque mineiro e jeito de conversa, Clara recebe quem chega à Mapea e apresenta a plataforma em vídeo. Quando traz um aviso importante, ela explica o que aconteceu e qual é o próximo passo.</p>
+      </figcaption>
+    </figure>
     <div id="lista-pecas"></div>
   </div>
 </section>
