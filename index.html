@@ -185,6 +185,7 @@
   .clara-fotos figcaption { margin-top: 10px; }
   .clara img { width: 100%; height: auto; border-radius: 16px; }
   .clara h3 { font-size: clamp(28px, 4vw, 42px); margin: 8px 0 12px; }
+  .clara video { display: block; justify-self: center; width: 100%; max-width: 320px; height: auto; border-radius: 16px; }
   @media (max-width: 600px) { .clara { grid-template-columns: 1fr; } }
   @media (max-width: 960px) {
     .abertura { grid-template-columns: 1fr; min-height: 0; }
@@ -468,6 +469,16 @@
         <p>Clara é uma personagem criada com IA. Com sotaque mineiro e jeito de conversa, recebe quem chega à Mapea e apresenta a plataforma em vídeo. Quando traz um aviso importante, explica o que aconteceu e qual é o próximo passo.</p>
       </figcaption>
     </figure>
+    <figure class="clara" id="clara-falando">
+      <video controls playsinline preload="metadata" width="720" height="1280" aria-label="Clara, personagem criada com IA, fala olhando para a câmera.">
+        <source src="design-system/biblioteca/video-2026-12-06-clara-falas/clara-01.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        <span class="rotulo">Vídeo no produto · gerado por IA</span>
+        <h3>Clara falando</h3>
+        <p>No guia do Copilot, a profissional toca no retrato para ampliar e dá o play. São dez falas curtas, uma por vez. Esta é a primeira: “Olá, eu sou a Clara, assistente da Mapea. Que bom ter você aqui!”</p>
+      </figcaption>
+    </figure>
     <section id="clara-referencias" aria-labelledby="titulo-clara-fotos">
       <h3 id="titulo-clara-fotos">Referências fotográficas da Clara</h3>
       <p>Perfil e costas aprovados; os outros figurinos são proposta · Imagens geradas por IA. Selecione uma foto para abrir em tamanho original.</p>
@@ -603,7 +614,7 @@
   <div class="wrap">
     <img src="marca/logo/mapea-logo-fundo-escuro.svg" alt="mapea">
     <div>
-      <p><strong>Mapea · Design System.</strong> Identidade de marca, proposta v1, novembro de 2026. Atualizado em <span id="atualizado">3 de dezembro de 2026</span>.</p>
+      <p><strong>Mapea · Design System.</strong> Identidade de marca, proposta v1, novembro de 2026. Atualizado em <span id="atualizado">6 de dezembro de 2026</span>.</p>
       <p>Nenhum dado real de criança, família, educador ou instituição entra em material da Mapea, nem em exemplo, legenda ou mockup.</p>
     </div>
   </div>
